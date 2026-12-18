@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool playground · Student Assistant API</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5145d9"/><path d="M6 14 18 8l12 6-12 6z" fill="white"/><path d="M10 19v5q8 6 16 0v-5l-8 4z" fill="#baf5de"/></svg> Student Assistant <span>API</span></div>
+<a href="https://github.com/PrakharJain345/student-assistant-api" target="_blank" rel="noopener">View source ↗</a>
+</div></header>
+<main class="wrap">
+<div class="bar intro"><div><h1>Tool playground</h1>
+<p>Choose a tool, edit the sample request and run it against synthetic student records.</p></div>
+<button id="reset">↺ &nbsp;Reset data</button></div>
+<div class="layout">
+<nav aria-label="Tools"><h2>Queries</h2><div id="queries"></div><h2>Actions</h2><div id="actions"></div></nav>
+<section>
+<div class="endpoint"><div class="bar"><code><b>POST</b> /tools/<strong id="path"></strong></code><span class="local">Browser demo</span></div>
+<p id="description">Loading sample records…</p></div>
+<div class="panes">
+<div class="request">
+<div class="bar head"><label for="input">Request</label><button id="sample">Restore sample</button></div>
+<textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="JSON request"></textarea>
+<div class="bar foot"><span>JSON</span><button id="run" disabled>Run tool &nbsp;▷</button></div>
+</div>
+<div class="response"><div class="bar head"><span>Response</span><span id="status" role="status"></span></div><pre id="result" tabindex="0"></pre>
+<div class="bar foot"><span id="count">0 actions</span><button id="copy">Copy JSON</button></div>
+</div></div></section>
+</div>
+<div class="note"><strong>Isolated session</strong> · Calls run in this tab. Refresh or reset to clear changes. Use sample data only.</div>
+<div id="hint" role="status"></div>
+</main>
+<script type="module">import('./app.js').catch(() => {document.querySelector('#description').textContent='Could not load the demo. Refresh to retry.'})</script>
+</body></html>
